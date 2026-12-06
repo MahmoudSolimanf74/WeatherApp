@@ -46,3 +46,5 @@ app.*.map.json
 
 # Local API configuration, never commit real keys
 config.local.json
+config.bat
+node_modules
