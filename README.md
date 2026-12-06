@@ -40,10 +40,16 @@ lib/
 git clone https://github.com/MahmoudSolimanf74/WeatherApp.git
 cd WeatherApp
 flutter pub get
-flutter run
+flutter run --dart-define-from-file=config.local.json
 ```
 
-The `weather` package needs an API key from its data provider. Add yours before running, and grant the location permission when the app asks for it.
+Create `config.local.json` in the project root with your own OpenWeather API key:
+
+```json
+{"OPENWEATHER_API_KEY": "YOUR_NEW_KEY"}
+```
+
+This local file is gitignored. Do not commit real credentials. Revoke any previously exposed key at the provider before using a replacement. The app reads the value at build time with `String.fromEnvironment`. Values compiled into a mobile app are not a secure secret store; use a backend proxy and provider restrictions when production use needs that protection. Grant location permission when the app asks for it.
 
 ## Contact
 
