@@ -10,8 +10,13 @@ class WetherBloc extends Bloc<WetherEvent, WeatherState> {
   WetherBloc() : super(WeatherLoading()) {
     on<FeatchWeather>((event, emit) async {
       try {
+        const apiKey = String.fromEnvironment('OPENWEATHER_API_KEY');
+        if (apiKey.isEmpty) {
+          emit(WeatherFailure());
+          return;
+        }
         WeatherFactory wf = WeatherFactory(
-          "6bdb86ab75553d7c488816f65e19d817",
+          apiKey,
           language: Language.ENGLISH,
         );
         Weather weather = await wf.currentWeatherByLocation(
